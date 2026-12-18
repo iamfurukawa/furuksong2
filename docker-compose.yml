@@ -6,6 +6,12 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
+    labels:
+      # Roteamento pelo Traefik (acesso público via Cloudflare Tunnel)
+      traefik.enable: "true"
+      traefik.http.routers.furuksong2-server.rule: Host(`furuksong2.13997906387.xyz`)
+      traefik.http.routers.furuksong2-server.entrypoints: web
+      traefik.http.services.furuksong2-server.loadbalancer.server.port: "3000"
     environment:
       NODE_ENV: production
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/furuksong2
